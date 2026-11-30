@@ -358,6 +358,7 @@ section{margin-top:128px}
 @media (min-width:1000px) and (max-width:1199px){.mg{font-size:var(--f4)}.slip .ic{width:30px;height:30px;font-size:12px}.wrap{max-width:1120px}.hero{gap:32px}.cta-d .cta{grid-template-columns:minmax(0,260px)}:root{--f1:60px}}
 /* 橫的首屏（日文兔兔房間）：手機不硬撐滿一屏，電腦文字和畫面五五開 */
 @media (max-width:999px){.hero.land{min-height:0;align-content:start}.hero.land .photo{width:100%}}
+@media (min-width:1000px){html:lang(ja) .hero:not(.land) h1{font-size:min(var(--f1) * .8,4vw)}html:lang(ja) .hero h1>span{white-space:nowrap}}
 @media (min-width:1000px){.hero.land{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.hero.land .vid{height:auto}.hero.land h1{font-size:min(var(--f1) * .8,3.6vw)}.hero.land .photo{width:100%}}
 """
 
@@ -481,9 +482,10 @@ def page(*, T, site, langs, ios_link, social, lang="zh-Hant", android=True) -> s
     # 首屏刷卡影片：該語言版 img/v5/hero_<lang>.mp4（＋.webp、-lg.webp）有就用，沒有用繁中
     hb = f"../img/v5/hero_{lang}" if (V5 / f"hero_{lang}.mp4").exists() else "../img/v3/auto-4x5"
     attrs = f'data-day="{hb}.mp4" data-t="4.75"' if has("auto-4x5.mp4") else ""
-    auto = vid(f'<picture><source media="(min-width:1000px)" srcset="{hb}-lg.webp"><img src="{hb}.webp" alt="{e(C.get("autoAlt", ""))}" width="760" height="950" fetchpriority="high"></picture>', attrs, "4/5").replace('preload="none"', 'preload="metadata"')
-    if lang == "ja":
-        # 日文首屏：兔兔房間（img/v5/hero_ja.mp4＋.jpg 有就用，沒有用 img/home/ja-day）
+    auto = vid(f'<picture><source media="(min-width:1000px)" srcset="{hb}-lg.webp"><img src="{hb}.webp" alt="{e(C.get("autoAlt") or C.get("heroAlt", ""))}" width="760" height="950" fetchpriority="high"></picture>', attrs, "4/5").replace('preload="none"', 'preload="metadata"')
+    land = lang == "ja" and not (V5 / f"hero_{lang}.mp4").exists()
+    if land:
+        # 日文首屏（沒有直式 hero_ja 時）：兔兔房間（img/v5/hero_ja.mp4＋.jpg 有就用，沒有用 img/home/ja-day）
         hv, hp, hw, hh = (("../img/v5/hero_ja.mp4", "../img/v5/hero_ja.jpg", 1080, 810) if (V5 / "hero_ja.mp4").exists()
                           else ("../img/home/ja-day.mp4", "../img/home/ja-day.jpg", 720, 562))
         auto = vid(f'<img src="{hp}" alt="{e(C["heroAlt"])}" width="{hw}" height="{hh}" fetchpriority="high">',
@@ -552,7 +554,7 @@ def page(*, T, site, langs, ios_link, social, lang="zh-Hant", android=True) -> s
                 f'<div class="night-l">{inner}</div></div></div>')
 
     andfab = f'data-a="{e(T["ctaAndroid"])}"' if android else ""
-    hero_cls = " land" if lang == "ja" else ""  # 橫的首屏（兔兔房間）
+    hero_cls = " land" if land else ""  # 橫的首屏（兔兔房間）
     opts = "".join(f'<option value="{code}"{" selected" if code == lang else ""}>{short}</option>' for code, _, _, short in langs)
     alts = "".join(f'<link rel="alternate" hreflang="{hl}" href="{site}/{code}/index.html">' for code, _, hl, _ in langs)
     body = f"""<a class="skip" href="#main">{e(U["skip"])}</a>
