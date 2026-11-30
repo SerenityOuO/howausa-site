@@ -10,8 +10,8 @@
 <meta property="og:description" content="三個步驟，就能在 Android 手機裝棉棉兔記帳的測試版。">
 <meta property="og:image" content="https://serenityouo.github.io/howausa-site/img/home/zh-Hant-room-day.jpg">
 <meta property="og:url" content="https://serenityouo.github.io/howausa-site/zh-Hant/android.html">
-<meta name="theme-color" content="#fcf4e6" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0A0806" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#EDE3D4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0D0A08" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../img/avatar.png">
 <link rel="apple-touch-icon" href="../img/avatar.png">
 <link rel="alternate" hreflang="zh-Hant" href="https://serenityouo.github.io/howausa-site/zh-Hant/android.html"><link rel="alternate" hreflang="ja" href="https://serenityouo.github.io/howausa-site/ja/android.html"><link rel="alternate" hreflang="en" href="https://serenityouo.github.io/howausa-site/en/android.html"><link rel="alternate" hreflang="zh-Hans" href="https://serenityouo.github.io/howausa-site/zh-Hans/android.html">
@@ -191,8 +191,29 @@ footer a{text-underline-offset:3px}
 .tips{margin:0;padding-left:1.2em;display:grid;gap:6px;font-size:13.5px}
 @media (max-width:380px){.cta{grid-template-columns:1fr}.brand b{font-size:17px}.theme span{display:none}.theme{padding:0 9px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+:root{--bg:#EDE3D4;--card:#FBF7F0;--ink:#4A3C34;--mute:#6A574C;--line:rgba(74,60,52,.16);--honey:#FBF7F0;--peach:#FBF7F0;--cta:#AE565C;--cta-ink:#FFFDFA;--chip:#F3E6CF;--link:#9A4A50;--shadow:0 1px 1px rgba(74,60,52,.06),0 14px 30px -14px rgba(74,60,52,.38);--bw:1px;--r:20px;--hand:"LXGW WenKai TC","Huninn","Kaiti TC","PingFang TC",serif}
+html.dark{--bg:#0D0A08;--card:#211A15;--ink:#FFF3E3;--mute:#CDBDAC;--line:rgba(255,236,214,.14);--honey:#211A15;--peach:#211A15;--cta:#FFC27A;--cta-ink:#2B1A12;--shadow:0 1px 0 rgba(255,243,227,.16) inset,0 24px 44px -22px #000}
+body,html.dark body{background:var(--bg)}
+html:not(.dark) .deco{background:linear-gradient(112deg,rgba(255,236,190,.95) 0,rgba(255,236,190,0) 26%,rgba(255,240,206,.7) 34%,rgba(255,240,206,0) 52%) top/100% 760px no-repeat,url(../img/v3/paper.webp)}
+html.dark .deco::before{inset:0;filter:none;background:radial-gradient(70% 46% at 12% 22%,rgba(255,194,122,.09),transparent 70%),radial-gradient(70% 46% at 92% 74%,rgba(246,177,168,.07),transparent 70%)}html.dark .deco::after{display:none}
+.wrap{max-width:560px;gap:24px}
+.brand img{border:0;box-shadow:0 0 0 2px var(--card)}
+.theme,.lang select{height:44px;font:400 15px var(--ui);box-shadow:none}.theme{padding:0 16px 0 12px}.lang select{padding:0 30px 0 16px}
+.nav a{padding:10px 16px;font-size:15px;box-shadow:none}.nav a.on{background:var(--chip)}
+.card{padding:24px 16px}html.dark .card{background:linear-gradient(180deg,rgba(74,58,45,.62),rgba(33,26,21,.82));backdrop-filter:none}
+.card.honey::before{content:"";position:absolute;left:50%;top:-12px;width:96px;height:24px;margin-left:-48px;transform:rotate(-2.5deg);background:repeating-linear-gradient(90deg,#F3D48C 0 9px,#F8E3B3 9px 18px);clip-path:polygon(0 0,100% 0,97.5% 25%,100% 50%,97.5% 75%,100% 100%,0 100%,2.5% 75%,0 50%,2.5% 25%)}
+html.dark .card.honey::before{background:linear-gradient(90deg,rgba(255,194,122,.34),rgba(255,214,164,.22))}
+.card h2{font-size:26px;line-height:1.32}.sub,.note,.step p,.tips,.step .wait,.guide summary,footer{font-size:15px}
+.step h3{font-size:18px;line-height:1.5}.num{background:var(--chip);border:0}
+html.dark .num{background:rgba(255,194,122,.16)}
+.btn,.step .btn{min-height:48px;padding:8px 24px;font:700 17px/1.2 var(--hand);border:0;box-shadow:0 10px 20px -10px var(--cta)}
+.btn:active{transform:scale(.97)}
+.guide summary{min-height:44px;display:flex;align-items:center}
+footer a{display:inline-flex;align-items:center;min-height:44px}
+@media (min-width:700px){.card{padding:32px}}
 </style>
-<script>(function(){var t=null;try{t=localStorage.getItem('mm-theme')}catch(e){}if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';if(t==='dark')document.documentElement.classList.add('dark')})()</script>
+<script>(function(){var t=null;try{t=localStorage.getItem('mm-theme')}catch(e){}if(t==='dark')document.documentElement.classList.add('dark')})()</script>
 </head>
 <body>
 <div class="deco"></div>
@@ -215,7 +236,7 @@ footer a{text-underline-offset:3px}
 <script>
 var root=document.documentElement,mq=matchMedia('(prefers-color-scheme: dark)'),tb=document.getElementById('theme-toggle'),saved=null;
 try{saved=localStorage.getItem('mm-theme')}catch(e){}
-function eff(){return saved||(mq.matches?'dark':'light')}
+function eff(){return saved==='dark'?'dark':'light'}
 function apply(){var d=eff()==='dark';root.classList.toggle('dark',d);tb.querySelector('span').textContent=d?tb.dataset.night:tb.dataset.day;tb.setAttribute('aria-label',d?tb.dataset.toDay:tb.dataset.toNight)}
 tb.onclick=function(){saved=eff()==='dark'?'light':'dark';try{localStorage.setItem('mm-theme',saved)}catch(e){}apply()};
 mq.addEventListener&&mq.addEventListener('change',apply);apply();

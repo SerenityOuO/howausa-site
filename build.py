@@ -14,6 +14,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+import home_zh
+
 ROOT = Path(__file__).resolve().parent
 APP = Path(sys.argv[1] if len(sys.argv) > 1 else Path.home() / "Projects/Money_Manager")
 SRC = APP / "上架準備"
@@ -344,6 +346,11 @@ def shell(lang, html_lang, page_key, title, desc, body):
         f'<link rel="alternate" hreflang="{hl}" href="{SITE}/{code}/{file}">' for code, _, hl, _ in LANGS
     )
     brand = T["name"].split(":")[0]
+    # 繁中預設白天，按了才換夜晚；其他語言照舊跟系統
+    early, tail = EARLY, TAIL
+    if lang == "zh-Hant":
+        early = EARLY.replace("if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';", "")
+        tail = TAIL.replace("saved||(mq.matches?'dark':'light')", "saved==='dark'?'dark':'light'")
     social_label, social_url = SOCIAL.get(lang, (f'{T["threads"]} @yuzuki.tw', THREADS))
     return f"""<!doctype html>
 <html lang="{html_lang}">
@@ -364,7 +371,7 @@ def shell(lang, html_lang, page_key, title, desc, body):
 {alts}
 {FONTS}
 <style>{CSS}</style>
-{EARLY}
+{early}
 </head>
 <body>
 <div class="deco"></div>
@@ -383,7 +390,7 @@ def shell(lang, html_lang, page_key, title, desc, body):
 <div>{html.escape(T["studio"])} · © 2026</div>
 </footer>
 </div>
-{TAIL}
+{tail}
 </body>
 </html>
 """
@@ -512,12 +519,17 @@ def main():
         T = TEXT[code]
         out = ROOT / code / "index.html"
         out.parent.mkdir(exist_ok=True)
-        out.write_text(shell(code, hl, "index", T["title"], T["description"], landing(code)), encoding="utf-8")
+        if code == "zh-Hant":  # 繁中首頁是另一套版型（home_zh.py），其他語言照原本
+            text = home_zh.page(T=T, site=SITE, langs=LANGS, ios_link=IOS_LINK(code), social=(f'{T["threads"]} @yuzuki.tw', THREADS))
+        else:
+            text = shell(code, hl, "index", T["title"], T["description"], landing(code))
+        out.write_text(text, encoding="utf-8")
         print("寫入", out.relative_to(ROOT))
     for code, label, hl, _ in LANGS:
         A = TEXT[code]["android"]
         out = ROOT / code / "android.html"
-        out.write_text(shell(code, hl, "android", A["title"], A["desc"], android(code)), encoding="utf-8")
+        text = shell(code, hl, "android", A["title"], A["desc"], android(code))
+        out.write_text(home_zh.android_look(text) if code == "zh-Hant" else text, encoding="utf-8")
         print("寫入", out.relative_to(ROOT))
     for key, filename in PAGES.items():
         parts = sections((SRC / filename).read_text(encoding="utf-8"))

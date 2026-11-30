@@ -192,7 +192,7 @@ footer a{text-underline-offset:3px}
 @media (max-width:380px){.cta{grid-template-columns:1fr}.brand b{font-size:17px}.theme span{display:none}.theme{padding:0 9px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
-<script>(function(){var t=null;try{t=localStorage.getItem('mm-theme')}catch(e){}if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';if(t==='dark')document.documentElement.classList.add('dark')})()</script>
+<script>(function(){var t=null;try{t=localStorage.getItem('mm-theme')}catch(e){}if(t==='dark')document.documentElement.classList.add('dark')})()</script>
 </head>
 <body>
 <div class="deco"></div>
@@ -246,7 +246,7 @@ footer a{text-underline-offset:3px}
 <script>
 var root=document.documentElement,mq=matchMedia('(prefers-color-scheme: dark)'),tb=document.getElementById('theme-toggle'),saved=null;
 try{saved=localStorage.getItem('mm-theme')}catch(e){}
-function eff(){return saved||(mq.matches?'dark':'light')}
+function eff(){return saved==='dark'?'dark':'light'}
 function apply(){var d=eff()==='dark';root.classList.toggle('dark',d);tb.querySelector('span').textContent=d?tb.dataset.night:tb.dataset.day;tb.setAttribute('aria-label',d?tb.dataset.toDay:tb.dataset.toNight)}
 tb.onclick=function(){saved=eff()==='dark'?'light':'dark';try{localStorage.setItem('mm-theme',saved)}catch(e){}apply()};
 mq.addEventListener&&mq.addEventListener('change',apply);apply();
