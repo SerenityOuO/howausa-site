@@ -113,9 +113,14 @@ HANS = {
     "ui": {"skip": "跳到正文", "prev": "上一张", "next": "下一张", "swipe": "，左右滑动查看更多", "foot": "页脚"},
 }
 JA = {
-    "h1": ["うさぎのお部屋で、", "ゆるっと家計簿"],
-    "heroAlt": "窓辺の木の机に羊毛フェルトのうさぎ。昼の光が差しこむお部屋で家計簿をつける",
+    "h1": ["カードで払ったら、", "もう家計簿に入ってる"],
+    "autoAlt": "窓辺に羊毛フェルトのうさぎ。机の上にカード払い、その通知、金額・カテゴリ・口座・時間が入った確認カードが順に出てきて、最後に記録する",
     "boards": [
+        ("auto", "自動でつける家計簿", [
+            ("swipe", "スワイプで記録", "確認待ちのカードを右にスワイプで記録、左で破棄"),
+            ("merge", "ふたつの通知をひとつに", "1回のカード払いで届く2件の通知が、1枚のカードにまとまる"),
+            ("guard", "個人情報は先に隠す", "AIに送る前に、名前や口座番号が紫のタグに置き換わる"),
+        ]),
         ("detail", "ちいさなこだわり", [
             ("bloom", "貯まると花が咲く", "窓辺のデイジーは残ったお金で咲き、ボトルの水は予算が減るほど少なくなる"),
             ("recap", "月末のふりかえり", "月末のふりかえり：カテゴリのタグがひもに吊るされ、それぞれの金額が書いてある"),
@@ -135,7 +140,7 @@ JA = {
     "merge": {"bank": "銀行", "wallet": "Apple Pay", "amount": "180", "shop": "そば屋", "split": "分ける", "two": "通知 2 件"},
     "tag": "10月",
     "bye": ["家計簿は、", "あなたのスマホと", "クラウドに。"],
-    "description": "羊毛フェルトのうさぎが暮らすお部屋で、ゆるっとつける家計簿。予算は手帳みたいに、月末はふりかえり。ふたりで同じ家計簿もつけられます。",
+    "description": "カードで払うと、金額とお店が先に入る家計簿。羊毛フェルトのうさぎと一緒に、ゆるっとつけられます。ふたりで同じ家計簿も。",
     "ui": {"skip": "本文へ", "prev": "前へ", "next": "次へ", "swipe": "（左右にスワイプ）", "foot": "フッター"},
 }
 
@@ -188,7 +193,7 @@ section{margin-top:48px}
 .cta{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .cta.one,.cta.single{grid-template-columns:1fr}
 html:lang(en) h1{font-size:calc(var(--f1) * .82)}
-@media (max-width:699px){html:lang(en) .cta{grid-template-columns:1fr}}
+@media (max-width:699px){html:lang(en) .cta,html:lang(ja) .cta{grid-template-columns:1fr}}
 .btn{display:flex;align-items:center;justify-content:center;min-height:56px;padding:8px;border-radius:999px;text-decoration:none;white-space:nowrap;font:700 var(--f3)/1.2 var(--hand);transition:transform .2s var(--ease),box-shadow .2s var(--ease)}
 .btn.p{background:var(--cta);color:var(--cta-ink);box-shadow:0 10px 20px -10px var(--cta)}
 .btn.s{background:var(--paper);color:var(--ink);border:1px solid var(--line)}
@@ -483,7 +488,7 @@ def page(*, T, site, langs, ios_link, social, lang="zh-Hant", android=True) -> s
     hb = f"../img/v5/hero_{lang}" if (V5 / f"hero_{lang}.mp4").exists() else "../img/v3/auto-4x5"
     attrs = f'data-day="{hb}.mp4" data-t="4.75"' if has("auto-4x5.mp4") else ""
     auto = vid(f'<picture><source media="(min-width:1000px)" srcset="{hb}-lg.webp"><img src="{hb}.webp" alt="{e(C.get("autoAlt") or C.get("heroAlt", ""))}" width="760" height="950" fetchpriority="high"></picture>', attrs, "4/5").replace('preload="none"', 'preload="metadata"')
-    land = lang == "ja" and not (V5 / f"hero_{lang}.mp4").exists()
+    land = False  # 日文首屏也改回刷卡流程（主管 11-30），兔兔房間版型停用
     if land:
         # 日文首屏（沒有直式 hero_ja 時）：兔兔房間（img/v5/hero_ja.mp4＋.jpg 有就用，沒有用 img/home/ja-day）
         hv, hp, hw, hh = (("../img/v5/hero_ja.mp4", "../img/v5/hero_ja.jpg", 1080, 810) if (V5 / "hero_ja.mp4").exists()

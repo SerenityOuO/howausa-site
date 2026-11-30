@@ -39,7 +39,7 @@ TEXT = json.loads((ROOT / "landing.json").read_text(encoding="utf-8"))
 # 各語言的頁尾社群連結（沒列的用脆）
 SOCIAL = {"ja": ("X @yuzuki_studio", "https://x.com/yuzuki_studio")}
 # 日文不放 Android 測試按鈕
-NO_ANDROID_BUTTON = {"ja"}
+NO_ANDROID_BUTTON = set()
 
 FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&family=LXGW+WenKai+TC:wght@400;700&display=swap">'
 
