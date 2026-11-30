@@ -471,7 +471,7 @@ def page(*, T, site, langs, ios_link, social, lang="zh-Hant", android=True) -> s
     C = COPY[lang]
     SEP[0] = " " if lang == "en" else ""
     U = C["ui"]
-    cur = CUR[lang]
+    cur = CUR[lang] if lang == "zh-Hant" else ""  # 影片裡金額是 NT$，其他語言頁面不寫幣別，免得和影片打架
     andr = f'<a class="btn s" href="android.html">{e(T["ctaAndroid"])}</a>' if android else ""
     cta = (f'<div class="cta{"" if android else " single"}"><a class="btn p" href="{ios_link}" target="_blank" rel="noopener">{e(T["ctaTest"])}</a>'
            f'{andr}</div>')
