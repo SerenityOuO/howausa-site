@@ -10,8 +10,7 @@
 <meta property="og:description" content="Install the Howausa beta on your Android phone in three steps.">
 <meta property="og:image" content="https://serenityouo.github.io/howausa-site/img/home/en-room-day.jpg">
 <meta property="og:url" content="https://serenityouo.github.io/howausa-site/en/android.html">
-<meta name="theme-color" content="#fcf4e6" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0A0806" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fcf4e6">
 <link rel="icon" href="../img/avatar.png">
 <link rel="apple-touch-icon" href="../img/avatar.png">
 <link rel="alternate" hreflang="zh-Hant" href="https://serenityouo.github.io/howausa-site/zh-Hant/android.html"><link rel="alternate" hreflang="ja" href="https://serenityouo.github.io/howausa-site/ja/android.html"><link rel="alternate" hreflang="en" href="https://serenityouo.github.io/howausa-site/en/android.html"><link rel="alternate" hreflang="zh-Hans" href="https://serenityouo.github.io/howausa-site/zh-Hans/android.html">
@@ -192,7 +191,7 @@ footer a{text-underline-offset:3px}
 @media (max-width:380px){.cta{grid-template-columns:1fr}.brand b{font-size:17px}.theme span{display:none}.theme{padding:0 9px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
-<script>if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.classList.add('dark')</script>
+
 </head>
 <body>
 <div class="deco"></div>
@@ -212,9 +211,6 @@ footer a{text-underline-offset:3px}
 </footer>
 </div>
 <script>
-var root=document.documentElement,mq=matchMedia('(prefers-color-scheme: dark)');
-function apply(){root.classList.toggle('dark',mq.matches)}
-mq.addEventListener&&mq.addEventListener('change',apply);apply();
 document.getElementById('lang-select').onchange=function(e){var v=e.target.value;try{localStorage.setItem('mm-lang',v)}catch(x){}location.href='../'+v+'/'+e.target.dataset.page};
 </script>
 </body>

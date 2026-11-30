@@ -244,19 +244,10 @@ rm.addEventListener&&rm.addEventListener('change',function(){vs.forEach(sync)});
 })()</script>"""
 
 # 先決定白天／夜晚，避免閃一下：記住的選擇 > 手機深淺色
-# 日夜跟手機的深色模式走（沒有切換鈕，也不讀以前存的設定）
-EARLY = """<script>if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.classList.add('dark')</script>"""
-
 LANG_JS = """document.getElementById('lang-select').onchange=function(e){var v=e.target.value;try{localStorage.setItem('mm-lang',v)}catch(x){}location.href='../'+v+'/'+e.target.dataset.page};"""
 
-THEME_META = '<meta name="theme-color" content="#fcf4e6" media="(prefers-color-scheme: light)">\n<meta name="theme-color" content="#0A0806" media="(prefers-color-scheme: dark)">'
 
-TAIL = """<script>
-var root=document.documentElement,mq=matchMedia('(prefers-color-scheme: dark)');
-function apply(){root.classList.toggle('dark',mq.matches)}
-mq.addEventListener&&mq.addEventListener('change',apply);apply();
-""" + LANG_JS + """
-</script>"""
+
 
 
 def inline(text: str) -> str:
@@ -348,12 +339,9 @@ def shell(lang, html_lang, page_key, title, desc, body):
         f'<link rel="alternate" hreflang="{hl}" href="{SITE}/{code}/{file}">' for code, _, hl, _ in LANGS
     )
     brand = T["name"].split(":")[0]
-    # 都沒有日夜切換鈕。繁中一律白天（首頁捲到最後才入夜）；其他語言跟手機的深色模式走
-    early, tail, theme_meta = EARLY, TAIL, THEME_META
-    if lang == "zh-Hant":
-        early = ""
-        tail = "<script>\n" + LANG_JS + "\n</script>"
-        theme_meta = '<meta name="theme-color" content="#fcf4e6">'
+    # 四語都固定白天：沒有日夜切換鈕，也不跟手機的深色模式（繁中首頁捲到最後才入夜）
+    early, theme_meta = "", '<meta name="theme-color" content="#fcf4e6">'
+    tail = "<script>\n" + LANG_JS + "\n</script>"
     social_label, social_url = SOCIAL.get(lang, (f'{T["threads"]} @yuzuki.tw', THREADS))
     return f"""<!doctype html>
 <html lang="{html_lang}">
