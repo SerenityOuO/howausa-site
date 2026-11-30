@@ -87,11 +87,9 @@ section{margin-top:48px}
 .brand img{width:40px;height:40px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px var(--paper)}
 .tools{display:flex;gap:8px}
 .lang{position:relative;display:flex}
-.lang select,.theme{height:44px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:400 var(--f4)/1 var(--ui);cursor:pointer}
+.lang select{height:44px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:400 var(--f4)/1 var(--ui);cursor:pointer}
 .lang select{appearance:none;-webkit-appearance:none;padding:0 32px 0 16px}
 .lang::after{content:"";position:absolute;right:16px;top:50%;width:7px;height:7px;margin-top:-6px;border:solid var(--ink);border-width:0 1.8px 1.8px 0;transform:rotate(45deg);pointer-events:none}
-.theme{width:44px;display:grid;place-items:center;padding:0}
-.theme svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 /* 按鈕 */
 .cta{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .cta.one{grid-template-columns:1fr}
@@ -115,14 +113,12 @@ html.dark .dayz .photo{background:var(--paper);border:0}
 .nf{position:relative;color:var(--ink);background:#0D0A08}
 html.dark .nf{background:radial-gradient(70% 40% at 50% 0,rgba(255,170,90,.07),transparent 70%),#0D0A08}
 .fall{position:relative;height:140svh}
-.fall.n{display:none;height:115svh}html.dark .fall.n{display:block}html.dark .fall.d{display:none}
 .stage{position:sticky;top:0;height:100svh;overflow:hidden}
 .day-l,.night-l{position:absolute;inset:0;display:grid;justify-items:center;align-content:start;padding:26svh 24px 0;text-align:center}
 .night-l{--ink:#FFF3E3;--mark:rgba(255,194,122,.26);color:var(--ink);background:radial-gradient(42% 30% at 50% 40%,rgba(255,180,94,.2),transparent 72%),#0D0A08;clip-path:circle(0 at 50% 40%);will-change:clip-path}
 .fh{font:700 var(--f1)/1.3 var(--hand);text-wrap:balance}
 .fh span{display:inline-block}.night-l .fh{text-shadow:0 0 28px rgba(255,180,94,.35)}
 .fh span:last-child{background:linear-gradient(transparent 62%,var(--mark) 62% 92%,transparent 92%)}
-::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
 /* 板塊：一排卡片，可以往右滑 */
 .board,.solo{margin-top:56px}
 .bh{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:8px}
@@ -268,14 +264,11 @@ section{margin-top:128px}
 
 JS = """<script>(function(){
 var falls=[].slice.call(document.querySelectorAll('.fall')),sq=0,past=false;
-var R=document.documentElement,rm=matchMedia('(prefers-reduced-motion: reduce)'),c=navigator.connection||{},tb=document.getElementById('theme-toggle'),saved=null;
-try{saved=localStorage.getItem('mm-theme')}catch(e){}
-function eff(){return saved==='dark'?'dark':'light'}
-function dark(){return R.classList.contains('dark')}
-function apply(){var d=eff()==='dark';R.classList.toggle('dark',d);scrub();bar();tb.setAttribute('aria-label',d?tb.dataset.toDay:tb.dataset.toNight);vs.forEach(sync)}
-var top=true;function bar(){document.querySelector('meta[name=theme-color]').content=(dark()&&!top)||past?'#0D0A08':'#EDE3D4'}
+var R=document.documentElement,rm=matchMedia('(prefers-reduced-motion: reduce)'),c=navigator.connection||{};
+// 一律照捲動走：首屏到共享是白天，捲到天黑段才入夜（不跟手機的深色模式）
+var top=true;function bar(){document.querySelector('meta[name=theme-color]').content=past?'#0D0A08':'#EDE3D4'}
 function quiet(){return rm.matches||c.saveData||/2g/.test(c.effectiveType||'')}
-function want(v){return (dark()&&v.dataset.night)||v.dataset.day}
+function want(v){return v.dataset.day}
 function load(v,s){v.classList.remove('on');v.setAttribute('src',s);v.load();if(v.dataset.t)v.addEventListener('loadedmetadata',function(){v.currentTime=+v.dataset.t},{once:true})}
 function sync(v){
   var s=want(v);if(!s)return;
@@ -286,11 +279,6 @@ function sync(v){
 function show(v){if(v.dataset.t&&v.seeking){v.addEventListener('seeked',function(){show(v)},{once:true});return}if(v.requestVideoFrameCallback)v.requestVideoFrameCallback(function(){v.classList.add('on')});else v.classList.add('on')}
 var vs=[].slice.call(document.querySelectorAll('video[data-day]'));
 vs.forEach(function(v){v.muted=true;v.addEventListener('playing',function(){show(v)});v.addEventListener('error',function(){v.classList.remove('on')})});
-// 換日夜：跟 App 一樣，從按鈕的地方擴散一個圓（0.42 秒）；不支援的瀏覽器直接換
-tb.onclick=function(){var go=function(){saved=eff()==='dark'?'light':'dark';try{localStorage.setItem('mm-theme',saved)}catch(e){}apply()};
-  if(!document.startViewTransition||rm.matches){go();return}
-  var b=tb.getBoundingClientRect(),x=b.left+b.width/2,y=b.top+b.height/2,r=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
-  document.startViewTransition(go).ready.then(function(){R.animate({clipPath:['circle(0px at '+x+'px '+y+'px)','circle('+r+'px at '+x+'px '+y+'px)']},{duration:420,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'})}).catch(function(){})};
 // 天黑：捲到這段，夜色從畫面中間擴散成圓，捲完剛好蓋滿；往回捲就縮回去
 
 function ease(p){return p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2}
@@ -307,7 +295,7 @@ addEventListener('scroll',function(){if(!sq)sq=requestAnimationFrame(scrub)},{pa
   s.addEventListener('pointerdown',function(){s.classList.remove('hint')},{once:true})});
 rm.addEventListener&&rm.addEventListener('change',function(){vs.forEach(sync)});
 document.getElementById('lang-select').onchange=function(e){var v=e.target.value;try{localStorage.setItem('mm-lang',v)}catch(x){}location.href='../'+v+'/index.html'};
-apply();
+scrub();
 if('IntersectionObserver' in window){
   var ro=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');ro.unobserve(x.target)}})},{rootMargin:'0px 0px -8% 0px'});
   [].forEach.call(document.querySelectorAll('.rv'),function(x){ro.observe(x)});
@@ -325,7 +313,7 @@ if('IntersectionObserver' in window){
 }else{R.classList.remove('js');vs.forEach(function(v){v.seen=true;sync(v)})}
 })()</script>"""
 
-EARLY = """<script>(function(){var r=document.documentElement,t=null;r.classList.add('js');try{t=localStorage.getItem('mm-theme')}catch(e){}if(t==='dark')r.classList.add('dark')})()</script>"""
+EARLY = """<script>document.documentElement.classList.add('js')</script>"""
 
 
 # 繁中 Android 頁：內容和結構不動，只換成首頁同一套底色、字和按鈕
@@ -449,13 +437,11 @@ def page(*, T, site, langs, ios_link, social) -> str:
 <div class="wrap">
 <header class="top">
 <a class="brand" href="index.html"><img src="../img/v3/avatar.webp" alt="" width="40" height="40"><span>{e(T["name"])}</span></a>
-<div class="tools"><label class="lang"><span class="sr">{e(T["langLabel"])}</span><select id="lang-select">{opts}</select></label>
-<button type="button" class="theme" id="theme-toggle" data-to-day="{e(T["toDay"])}" data-to-night="{e(T["toNight"])}" aria-label="{e(T["toNight"])}"><svg class="d" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/></svg><svg class="n" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z"/></svg></button></div>
+<div class="tools"><label class="lang"><span class="sr">{e(T["langLabel"])}</span><select id="lang-select">{opts}</select></label></div>
 </header>
 <section class="hero" id="main"><div class="txt"><h1>{spans(C["h1"])}</h1><div class="cta-d">{cta}</div></div>
 <div class="photo t">{auto}</div><div class="cta-m">{cta}</div></section>
 </div></div>
-{fall("n", "")}
 <div class="wrap">
 {boards}
 <section class="solo rv" id="couple"><div class="bh"><h2>{spans(P["h"])}</h2></div><article class="card wide"><div class="photo t">{media("couple", P["alt"])}</div></article></section>

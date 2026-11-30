@@ -246,6 +246,14 @@ rm.addEventListener&&rm.addEventListener('change',function(){vs.forEach(sync)});
 # 先決定白天／夜晚，避免閃一下：記住的選擇 > 手機深淺色
 EARLY = """<script>(function(){var t=null;try{t=localStorage.getItem('mm-theme')}catch(e){}if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';if(t==='dark')document.documentElement.classList.add('dark')})()</script>"""
 
+LANG_JS = """document.getElementById('lang-select').onchange=function(e){var v=e.target.value;try{localStorage.setItem('mm-lang',v)}catch(x){}location.href='../'+v+'/'+e.target.dataset.page};"""
+
+THEME_BTN = ('<button type="button" class="theme" id="theme-toggle" data-day="{day}" data-night="{night}" data-to-day="{to_day}" data-to-night="{to_night}" aria-label="{to_night}">'
+             '<svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/></svg>'
+             '<svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z"/></svg><span>{day}</span></button>')
+
+THEME_META = '<meta name="theme-color" content="#fcf4e6" media="(prefers-color-scheme: light)">\n<meta name="theme-color" content="#0A0806" media="(prefers-color-scheme: dark)">'
+
 TAIL = """<script>
 var root=document.documentElement,mq=matchMedia('(prefers-color-scheme: dark)'),tb=document.getElementById('theme-toggle'),saved=null;
 try{saved=localStorage.getItem('mm-theme')}catch(e){}
@@ -346,11 +354,14 @@ def shell(lang, html_lang, page_key, title, desc, body):
         f'<link rel="alternate" hreflang="{hl}" href="{SITE}/{code}/{file}">' for code, _, hl, _ in LANGS
     )
     brand = T["name"].split(":")[0]
-    # 繁中預設白天，按了才換夜晚；其他語言照舊跟系統
+    # 繁中一律白天、沒有日夜切換鈕（也不跟手機的深色模式）；其他語言照舊跟系統、有切換鈕
     early, tail = EARLY, TAIL
+    theme_btn = THEME_BTN.format(day=html.escape(T["day"]), night=html.escape(T["night"]), to_day=html.escape(T["toDay"]), to_night=html.escape(T["toNight"]))
+    theme_meta = THEME_META
     if lang == "zh-Hant":
-        early = EARLY.replace("if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';", "")
-        tail = TAIL.replace("saved||(mq.matches?'dark':'light')", "saved==='dark'?'dark':'light'")
+        early, theme_btn = "", ""
+        tail = "<script>\n" + LANG_JS + "\n</script>"
+        theme_meta = '<meta name="theme-color" content="#fcf4e6">'
     social_label, social_url = SOCIAL.get(lang, (f'{T["threads"]} @yuzuki.tw', THREADS))
     return f"""<!doctype html>
 <html lang="{html_lang}">
@@ -364,8 +375,7 @@ def shell(lang, html_lang, page_key, title, desc, body):
 <meta property="og:description" content="{html.escape(desc)}">
 <meta property="og:image" content="{SITE}/img/home/{lang}-room-day.jpg">
 <meta property="og:url" content="{SITE}/{lang}/{file}">
-<meta name="theme-color" content="#fcf4e6" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0A0806" media="(prefers-color-scheme: dark)">
+{theme_meta}
 <link rel="icon" href="../img/avatar.png">
 <link rel="apple-touch-icon" href="../img/avatar.png">
 {alts}
@@ -380,7 +390,7 @@ def shell(lang, html_lang, page_key, title, desc, body):
 <a class="brand" href="index.html"><img src="../img/avatar.png" alt=""><b>{html.escape(brand)}</b></a>
 <div class="tools">
 <label class="lang"><span class="sr">{html.escape(T["langLabel"])}</span><select id="lang-select" data-page="{file}">{opts}</select></label>
-<button type="button" class="theme" id="theme-toggle" data-day="{html.escape(T["day"])}" data-night="{html.escape(T["night"])}" data-to-day="{html.escape(T["toDay"])}" data-to-night="{html.escape(T["toNight"])}" aria-label="{html.escape(T["toNight"])}"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z"/></svg><span>{html.escape(T["day"])}</span></button>
+{theme_btn}
 </div>
 </header>
 <nav class="nav">{tabs}</nav>
