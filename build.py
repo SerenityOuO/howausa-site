@@ -508,10 +508,10 @@ def main():
         T = TEXT[code]
         out = ROOT / code / "index.html"
         out.parent.mkdir(exist_ok=True)
-        if code == "zh-Hant":  # 繁中首頁是另一套版型（home_zh.py），其他語言照原本
-            text = home_zh.page(T=T, site=SITE, langs=LANGS, ios_link=IOS_LINK(code), social=(f'{T["threads"]} @yuzuki.tw', THREADS))
-        else:
-            text = shell(code, hl, "index", T["title"], T["description"], landing(code))
+        # 四語首頁同一套版型（home_zh.py），文案各語言分開寫
+        text = home_zh.page(T=T, site=SITE, langs=LANGS, ios_link=IOS_LINK(code), lang=code,
+                            social=SOCIAL.get(code, (f'{T["threads"]} @yuzuki.tw', THREADS)),
+                            android=code not in NO_ANDROID_BUTTON)
         out.write_text(text, encoding="utf-8")
         print("寫入", out.relative_to(ROOT))
     for code, label, hl, _ in LANGS:
