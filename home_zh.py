@@ -477,9 +477,11 @@ def page(*, T, site, langs, ios_link, social, lang="zh-Hant", android=True) -> s
            f'{andr}</div>')
     has = lambda n: (IMG / n).exists()
     # data-t：海報是影片的哪一秒，影片從那一格開始播，接得上
-    attrs = 'data-day="../img/v3/auto-4x5.mp4" data-t="4.75"' if has("auto-4x5.mp4") else ""
-    auto = vid(f'<picture><source media="(min-width:1000px)" srcset="../img/v3/auto-4x5-lg.webp"><img src="../img/v3/auto-4x5.webp" alt="{e(C.get("autoAlt", ""))}" width="760" height="950" fetchpriority="high"></picture>', attrs, "4/5").replace('preload="none"', 'preload="metadata"')
     V5 = ROOT / "img/v5"
+    # 首屏刷卡影片：該語言版 img/v5/hero_<lang>.mp4（＋.webp、-lg.webp）有就用，沒有用繁中
+    hb = f"../img/v5/hero_{lang}" if (V5 / f"hero_{lang}.mp4").exists() else "../img/v3/auto-4x5"
+    attrs = f'data-day="{hb}.mp4" data-t="4.75"' if has("auto-4x5.mp4") else ""
+    auto = vid(f'<picture><source media="(min-width:1000px)" srcset="{hb}-lg.webp"><img src="{hb}.webp" alt="{e(C.get("autoAlt", ""))}" width="760" height="950" fetchpriority="high"></picture>', attrs, "4/5").replace('preload="none"', 'preload="metadata"')
     if lang == "ja":
         # 日文首屏：兔兔房間（img/v5/hero_ja.mp4＋.jpg 有就用，沒有用 img/home/ja-day）
         hv, hp, hw, hh = (("../img/v5/hero_ja.mp4", "../img/v5/hero_ja.jpg", 1080, 810) if (V5 / "hero_ja.mp4").exists()
@@ -488,8 +490,8 @@ def page(*, T, site, langs, ios_link, social, lang="zh-Hant", android=True) -> s
                    f'poster="{hp}" data-day="{hv}"', f"{hw}/{hh}").replace('preload="none"', 'preload="metadata"')
         hero_pre = f'<link rel="preload" as="image" href="{hp}" fetchpriority="high">'
     else:
-        hero_pre = ('<link rel="preload" as="image" href="../img/v3/auto-4x5.webp" media="(max-width:999px)" fetchpriority="high">\n'
-                    '<link rel="preload" as="image" href="../img/v3/auto-4x5-lg.webp" media="(min-width:1000px)" fetchpriority="high">')
+        hero_pre = (f'<link rel="preload" as="image" href="{hb}.webp" media="(max-width:999px)" fetchpriority="high">\n'
+                    f'<link rel="preload" as="image" href="{hb}-lg.webp" media="(min-width:1000px)" fetchpriority="high">')
     M = C["merge"]
     ic = lambda c, t: f'<i class="ic{c}" style="font-style:normal">{t}</i>'
     bank, pay = ic("", "銀"), ic(" p", "Pay")
