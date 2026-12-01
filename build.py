@@ -39,7 +39,7 @@ TEXT = json.loads((ROOT / "landing.json").read_text(encoding="utf-8"))
 # 各語言的頁尾社群連結（沒列的用脆）
 SOCIAL = {"ja": ("X @yuzuki_studio", "https://x.com/yuzuki_studio")}
 # 日文不放 Android 測試按鈕
-NO_ANDROID_BUTTON = {"ja"}
+NO_ANDROID_BUTTON = set()
 
 FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&family=LXGW+WenKai+TC:wght@400;700&display=swap">'
 
@@ -508,10 +508,10 @@ def main():
         T = TEXT[code]
         out = ROOT / code / "index.html"
         out.parent.mkdir(exist_ok=True)
-        if code == "zh-Hant":  # 繁中首頁是另一套版型（home_zh.py），其他語言照原本
-            text = home_zh.page(T=T, site=SITE, langs=LANGS, ios_link=IOS_LINK(code), social=(f'{T["threads"]} @yuzuki.tw', THREADS))
-        else:
-            text = shell(code, hl, "index", T["title"], T["description"], landing(code))
+        # 四語首頁同一套版型（home_zh.py），文案各語言分開寫
+        text = home_zh.page(T=T, site=SITE, langs=LANGS, ios_link=IOS_LINK(code), lang=code,
+                            social=SOCIAL.get(code, (f'{T["threads"]} @yuzuki.tw', THREADS)),
+                            android=code not in NO_ANDROID_BUTTON)
         out.write_text(text, encoding="utf-8")
         print("寫入", out.relative_to(ROOT))
     for code, label, hl, _ in LANGS:

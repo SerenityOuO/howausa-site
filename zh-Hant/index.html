@@ -64,7 +64,9 @@ section{margin-top:48px}
 .lang::after{content:"";position:absolute;right:16px;top:50%;width:7px;height:7px;margin-top:-6px;border:solid var(--ink);border-width:0 1.8px 1.8px 0;transform:rotate(45deg);pointer-events:none}
 /* 按鈕 */
 .cta{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.cta.one{grid-template-columns:1fr}
+.cta.one,.cta.single{grid-template-columns:1fr}
+html:lang(en) h1{font-size:calc(var(--f1) * .82)}
+@media (max-width:699px){html:lang(en) .cta,html:lang(ja) .cta{grid-template-columns:1fr}}
 .btn{display:flex;align-items:center;justify-content:center;min-height:56px;padding:8px;border-radius:999px;text-decoration:none;white-space:nowrap;font:700 var(--f3)/1.2 var(--hand);transition:transform .2s var(--ease),box-shadow .2s var(--ease)}
 .btn.p{background:var(--cta);color:var(--cta-ink);box-shadow:0 10px 20px -10px var(--cta)}
 .btn.s{background:var(--paper);color:var(--ink);border:1px solid var(--line)}
@@ -232,6 +234,10 @@ section{margin-top:128px}
 .desk{margin-top:96px;padding-top:144px}.desk::before{background-image:radial-gradient(60% 70% at 50% 30%,rgba(255,180,94,.16),transparent 70%),linear-gradient(rgba(16,9,5,.58),rgba(13,10,8,.84)),url(../img/v3/desk-lg.webp)}.desk footer{margin-top:64px}
 }
 @media (min-width:1000px) and (max-width:1199px){.mg{font-size:var(--f4)}.slip .ic{width:30px;height:30px;font-size:12px}.wrap{max-width:1120px}.hero{gap:32px}.cta-d .cta{grid-template-columns:minmax(0,260px)}:root{--f1:60px}}
+/* 橫的首屏（日文兔兔房間）：手機不硬撐滿一屏，電腦文字和畫面五五開 */
+@media (max-width:999px){.hero.land{min-height:0;align-content:start}.hero.land .photo{width:100%}}
+@media (min-width:1000px){html:lang(ja) .hero:not(.land) h1{font-size:min(var(--f1) * .8,4vw)}html:lang(ja) .hero h1>span{white-space:nowrap}}
+@media (min-width:1000px){.hero.land{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.hero.land .vid{height:auto}.hero.land h1{font-size:min(var(--f1) * .8,3.6vw)}.hero.land .photo{width:100%}}
 </style>
 </head>
 <body>

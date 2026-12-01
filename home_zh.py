@@ -11,7 +11,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 IMG = ROOT / "img/v3"
 
-C = {
+HANT = {
     "h1": ["刷完卡，", "帳就填好了"],
     "lead": ["刷卡通知一來，", "金額、店名先填好，", "你看過再記。"],
     "autoAlt": "羊毛氈棉棉兔坐在窗邊，木桌上依序出現刷卡畫面、刷卡通知、已經填好金額、分類、帳戶和時間的待確認卡，最後按下記進帳本",
@@ -47,7 +47,106 @@ C = {
     "tag": "10 月",
     "bye": ["帳存在你自己的", "手機和雲端。"],
     "description": "刷卡通知一來，金額、店名先填好，你看過再記。棉棉兔陪你記帳，兩個人可以記同一本。",
+    "ui": {"skip": "跳到內容", "prev": "上一張", "next": "下一張", "swipe": "，左右滑動看更多", "foot": "頁尾"},
 }
+
+EN = {
+    "h1": ["Pay by card,", "the entry's already filled in"],
+    "autoAlt": "A felt bunny sits by the window; a card payment, its alert, and a filled-in entry with amount, category, account and time appear on the desk, then it's saved",
+    "boards": [
+        ("auto", "It logs itself", [
+            ("swipe", "Swipe to save", "Swipe a pending card right to save it, left to toss it"),
+            ("merge", "Two alerts, one entry", "One card payment sends two alerts; they stack into a single card"),
+            ("guard", "Private details masked first", "Before anything goes to AI, names and account numbers turn into purple tags"),
+        ]),
+        ("detail", "Little touches", [
+            ("bloom", "Flowers bloom as you save", "By the window, daisies open with your savings and the terrarium's water drops as the budget runs down"),
+            ("recap", "Your monthly recap", "Monthly recap: category tags hang on a string, each showing what you spent"),
+            ("journal", "A budget like a paper journal", "The home screen looks like a journal page, with the budget and totals taped on"),
+        ]),
+    ],
+    "night": {
+        "h": ["Night falls,", "the room lights up"],
+        "alt": "The app at night: candles and string lights by the window, the felt bunny on the desk",
+        "board": ("nights", "Different after dark", [
+            ("n1", "Tabs turn into little bulbs", "Choosing the night theme in Settings, darkness spreads from your tap and the tabs become a row of bulbs"),
+            ("n2", "A dark glass keypad", "Adding an entry at night: a dark glass keypad typing in 65"),
+        ]),
+    },
+    "couple": {"h": ["One ledger for two,", "with easy splits"], "alt": "Two people share one ledger, and an expense can be split by ratio",
+               "book": "Our home", "rows": [("cap", "Groceries", "Me", "-386"), ("bare", "Movie night", "Partner", "-640")]},
+    "merge": {"bank": "Bank", "wallet": "Apple Pay", "amount": "180", "shop": "Noodle shop", "split": "Split", "two": "2 alerts"},
+    "tag": "Oct",
+    "bye": ["Your ledger stays", "on your phone", "and in your own cloud."],
+    "description": "Pay by card and the entry is already filled in. Just check it and save. A felt bunny keeps you company, and two people can share one ledger.",
+    "ui": {"skip": "Skip to content", "prev": "Previous", "next": "Next", "swipe": " — swipe for more", "foot": "Footer"},
+}
+HANS = {
+    "h1": ["刷完卡，", "账就填好了"],
+    "autoAlt": "羊毛毡棉棉兔坐在窗边，木桌上依次出现刷卡、刷卡通知、已经填好金额、分类、账户和时间的待确认卡，最后点下记入账本",
+    "boards": [
+        ("auto", "自动记账", [
+            ("swipe", "滑一下就记好", "待确认卡片往右滑记入账本，往左滑丢掉"),
+            ("merge", "自动合并", "刷一次卡弹出两条通知，叠成同一张卡片"),
+            ("guard", "隐私信息先打码", "要发给 AI 的通知内容，名字和账号先换成紫色标签"),
+        ]),
+        ("detail", "藏在界面里的小细节", [
+            ("bloom", "花和水跟着预算变", "白天的窗边，小雏菊跟着结余开花，生态瓶的水跟着剩下的预算变少"),
+            ("recap", "月末回顾", "每月回顾：分类吊牌挂在绳子上，写着各花了多少"),
+            ("journal", "手账风的预算收支", "白天的首页像一本手账，预算和收支贴在纸上"),
+        ]),
+    ],
+    "night": {
+        "h": ["天黑了，", "房间亮起灯"],
+        "alt": "夜晚的 App 首页：窗边点着蜡烛和灯串，棉棉兔坐在木桌上",
+        "board": ("nights", "晚上换个样子", [
+            ("n1", "标签变成一串小灯泡", "在设置里点夜晚主题，夜色从点的地方扩散开，上方的标签变成一串灯泡"),
+            ("n2", "键盘换成深色玻璃", "夜晚记一笔：深色玻璃的数字键盘，输入 65"),
+        ]),
+    },
+    "couple": {"h": ["两个人记一本账，", "还能按比例分账"], "alt": "两个人一起记同一本账，一笔可以按比例分给两个人",
+               "book": "我们家", "rows": [("cap", "超市", "我", "-386"), ("bare", "看电影", "另一半", "-640")]},
+    "merge": {"bank": "银行", "wallet": "Apple Pay", "amount": "180", "shop": "巷口面馆", "split": "拆开", "two": "两条通知"},
+    "tag": "10 月",
+    "bye": ["账存在你自己的", "手机和云端。"],
+    "description": "刷完卡，金额和商家先帮你填好，看一眼再记。棉棉兔陪你记账，两个人也能记同一本。",
+    "ui": {"skip": "跳到正文", "prev": "上一张", "next": "下一张", "swipe": "，左右滑动查看更多", "foot": "页脚"},
+}
+JA = {
+    "h1": ["カードで払ったら、", "もう家計簿に入ってる"],
+    "autoAlt": "窓辺に羊毛フェルトのうさぎ。机の上にカード払い、その通知、金額・カテゴリ・口座・時間が入った確認カードが順に出てきて、最後に記録する",
+    "boards": [
+        ("auto", "自動でつける家計簿", [
+            ("swipe", "スワイプで記録", "確認待ちのカードを右にスワイプで記録、左で破棄"),
+            ("merge", "ふたつの通知をひとつに", "1回のカード払いで届く2件の通知が、1枚のカードにまとまる"),
+            ("guard", "個人情報は先に隠す", "AIに送る前に、名前や口座番号が紫のタグに置き換わる"),
+        ]),
+        ("detail", "ちいさなこだわり", [
+            ("bloom", "貯まると花が咲く", "窓辺のデイジーは残ったお金で咲き、ボトルの水は予算が減るほど少なくなる"),
+            ("recap", "月末のふりかえり", "月末のふりかえり：カテゴリのタグがひもに吊るされ、それぞれの金額が書いてある"),
+            ("journal", "手帳みたいな予算と収支", "昼のホームは手帳のページのよう。予算と収支が紙に貼ってある"),
+        ]),
+    ],
+    "night": {
+        "h": ["日が暮れると、", "お部屋に灯りがともる"],
+        "alt": "夜のホーム画面：窓辺にキャンドルと電球、木の机に羊毛フェルトのうさぎ",
+        "board": ("nights", "夜はちょっと違う顔", [
+            ("n1", "タブが電球になる", "設定で夜のテーマを選ぶと、押したところから夜が広がり、上のタブが電球の列になる"),
+            ("n2", "キーボードも夜色に", "夜の記録画面：ガラスのような暗いキーボードで 65 と入力"),
+        ]),
+    },
+    "couple": {"h": ["ふたりで同じ家計簿、", "割り勘もできる"], "alt": "ふたりで同じ家計簿をつけ、ひとつの支出を割合で分けられる",
+               "book": "わが家", "rows": [("cap", "スーパー", "わたし", "-386"), ("bare", "映画", "パートナー", "-640")]},
+    "merge": {"bank": "銀行", "wallet": "Apple Pay", "amount": "180", "shop": "そば屋", "split": "分ける", "two": "通知 2 件"},
+    "tag": "10月",
+    "bye": ["家計簿は、", "あなたのスマホと", "クラウドに。"],
+    "description": "カードで払うと、金額とお店が先に入る家計簿。羊毛フェルトのうさぎと一緒に、ゆるっとつけられます。ふたりで同じ家計簿も。",
+    "ui": {"skip": "本文へ", "prev": "前へ", "next": "次へ", "swipe": "（左右にスワイプ）", "foot": "フッター"},
+}
+
+COPY = {"zh-Hant": HANT, "en": EN, "ja": JA, "zh-Hans": HANS}
+CUR = {"zh-Hant": "NT$", "en": "$", "ja": "¥", "zh-Hans": "¥"}
+
 
 CSS = """
 :root{--bg:#EDE3D4;--paper:#FBF7F0;--ink:#4A3C34;--mute:#6A574C;--rose:#C9767A;--cta:#AE565C;--cta-ink:#FFFDFA;--line:rgba(74,60,52,.16);--mark:rgba(244,205,120,.62);
@@ -92,7 +191,9 @@ section{margin-top:48px}
 .lang::after{content:"";position:absolute;right:16px;top:50%;width:7px;height:7px;margin-top:-6px;border:solid var(--ink);border-width:0 1.8px 1.8px 0;transform:rotate(45deg);pointer-events:none}
 /* 按鈕 */
 .cta{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.cta.one{grid-template-columns:1fr}
+.cta.one,.cta.single{grid-template-columns:1fr}
+html:lang(en) h1{font-size:calc(var(--f1) * .82)}
+@media (max-width:699px){html:lang(en) .cta,html:lang(ja) .cta{grid-template-columns:1fr}}
 .btn{display:flex;align-items:center;justify-content:center;min-height:56px;padding:8px;border-radius:999px;text-decoration:none;white-space:nowrap;font:700 var(--f3)/1.2 var(--hand);transition:transform .2s var(--ease),box-shadow .2s var(--ease)}
 .btn.p{background:var(--cta);color:var(--cta-ink);box-shadow:0 10px 20px -10px var(--cta)}
 .btn.s{background:var(--paper);color:var(--ink);border:1px solid var(--line)}
@@ -260,6 +361,10 @@ section{margin-top:128px}
 .desk{margin-top:96px;padding-top:144px}.desk::before{background-image:radial-gradient(60% 70% at 50% 30%,rgba(255,180,94,.16),transparent 70%),linear-gradient(rgba(16,9,5,.58),rgba(13,10,8,.84)),url(../img/v3/desk-lg.webp)}.desk footer{margin-top:64px}
 }
 @media (min-width:1000px) and (max-width:1199px){.mg{font-size:var(--f4)}.slip .ic{width:30px;height:30px;font-size:12px}.wrap{max-width:1120px}.hero{gap:32px}.cta-d .cta{grid-template-columns:minmax(0,260px)}:root{--f1:60px}}
+/* 橫的首屏（日文兔兔房間）：手機不硬撐滿一屏，電腦文字和畫面五五開 */
+@media (max-width:999px){.hero.land{min-height:0;align-content:start}.hero.land .photo{width:100%}}
+@media (min-width:1000px){html:lang(ja) .hero:not(.land) h1{font-size:min(var(--f1) * .8,4vw)}html:lang(ja) .hero h1>span{white-space:nowrap}}
+@media (min-width:1000px){.hero.land{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.hero.land .vid{height:auto}.hero.land h1{font-size:min(var(--f1) * .8,3.6vw)}.hero.land .photo{width:100%}}
 """
 
 JS = """<script>(function(){
@@ -353,9 +458,12 @@ def both(name, alt, w, h):
                    for c, m in (("d", "day"), ("n", "night")))
 
 
+SEP = [""]  # 英文段和段之間要空格，中日文不用
+
+
 def spans(parts):
     """一段一段不拆開的字，避免一行只剩一兩個字。"""
-    return "".join(f"<span>{html.escape(x)}</span>" for x in ([parts] if isinstance(parts, str) else parts))
+    return SEP[0].join(f"<span>{html.escape(x)}</span>" for x in ([parts] if isinstance(parts, str) else parts))
 
 
 def vid(inner, attrs="", ar="1206/940", vid_id=""):
@@ -364,22 +472,41 @@ def vid(inner, attrs="", ar="1206/940", vid_id=""):
     return f'<div class="vid"{i} style="--ar:{ar}">{inner}{v}</div>'
 
 
-def page(*, T, site, langs, ios_link, social) -> str:
+def page(*, T, site, langs, ios_link, social, lang="zh-Hant", android=True) -> str:
     e = html.escape
-    cta = (f'<div class="cta"><a class="btn p" href="{ios_link}" target="_blank" rel="noopener">{e(T["ctaTest"])}</a>'
-           f'<a class="btn s" href="android.html">{e(T["ctaAndroid"])}</a></div>')
+    C = COPY[lang]
+    SEP[0] = " " if lang == "en" else ""
+    U = C["ui"]
+    cur = CUR[lang] if lang == "zh-Hant" else ""  # 影片裡金額是 NT$，其他語言頁面不寫幣別，免得和影片打架
+    andr = f'<a class="btn s" href="android.html">{e(T["ctaAndroid"])}</a>' if android else ""
+    cta = (f'<div class="cta{"" if android else " single"}"><a class="btn p" href="{ios_link}" target="_blank" rel="noopener">{e(T["ctaTest"])}</a>'
+           f'{andr}</div>')
     has = lambda n: (IMG / n).exists()
     # data-t：海報是影片的哪一秒，影片從那一格開始播，接得上
-    attrs = 'data-day="../img/v3/auto-4x5.mp4" data-t="4.75"' if has("auto-4x5.mp4") else ""
-    auto = vid(f'<picture><source media="(min-width:1000px)" srcset="../img/v3/auto-4x5-lg.webp"><img src="../img/v3/auto-4x5.webp" alt="{e(C["autoAlt"])}" width="760" height="950" fetchpriority="high"></picture>', attrs, "4/5").replace('preload="none"', 'preload="metadata"')
+    V5 = ROOT / "img/v5"
+    # 首屏刷卡影片：該語言版 img/v5/hero_<lang>.mp4（＋.webp、-lg.webp）有就用，沒有用繁中
+    hb = f"../img/v5/hero_{lang}" if (V5 / f"hero_{lang}.mp4").exists() else "../img/v3/auto-4x5"
+    attrs = f'data-day="{hb}.mp4" data-t="4.75"' if has("auto-4x5.mp4") else ""
+    auto = vid(f'<picture><source media="(min-width:1000px)" srcset="{hb}-lg.webp"><img src="{hb}.webp" alt="{e(C.get("autoAlt") or C.get("heroAlt", ""))}" width="760" height="950" fetchpriority="high"></picture>', attrs, "4/5").replace('preload="none"', 'preload="metadata"')
+    land = False  # 日文首屏也改回刷卡流程（主管 11-30），兔兔房間版型停用
+    if land:
+        # 日文首屏（沒有直式 hero_ja 時）：兔兔房間（img/v5/hero_ja.mp4＋.jpg 有就用，沒有用 img/home/ja-day）
+        hv, hp, hw, hh = (("../img/v5/hero_ja.mp4", "../img/v5/hero_ja.jpg", 1080, 810) if (V5 / "hero_ja.mp4").exists()
+                          else ("../img/home/ja-day.mp4", "../img/home/ja-day.jpg", 720, 562))
+        auto = vid(f'<img src="{hp}" alt="{e(C["heroAlt"])}" width="{hw}" height="{hh}" fetchpriority="high">',
+                   f'poster="{hp}" data-day="{hv}"', f"{hw}/{hh}").replace('preload="none"', 'preload="metadata"')
+        hero_pre = f'<link rel="preload" as="image" href="{hp}" fetchpriority="high">'
+    else:
+        hero_pre = (f'<link rel="preload" as="image" href="{hb}.webp" media="(max-width:999px)" fetchpriority="high">\n'
+                    f'<link rel="preload" as="image" href="{hb}-lg.webp" media="(min-width:1000px)" fetchpriority="high">')
     M = C["merge"]
     ic = lambda c, t: f'<i class="ic{c}" style="font-style:normal">{t}</i>'
     bank, pay = ic("", "銀"), ic(" p", "Pay")
-    slip = lambda i, n: f'<div class="slip">{i}<span><b>{e(n)}</b>NT${e(M["amount"])}</span></div>'
+    slip = lambda i, n: f'<div class="slip">{i}<span><b>{e(n)}</b>{cur}{e(M["amount"])}</span></div>'
     merge = lambda alt: (f'<div class="mg" role="img" aria-label="{e(alt)}"><div class="slips">{slip(bank, M["bank"])}{slip(pay, M["wallet"])}</div>'
                          '<svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M14 6l6 6-6 6"/></svg>'
                          f'<div class="pile"><u class="g1"></u><u class="g2"></u><div class="one"><div><b>{e(M["shop"])}</b><span class="sp">{e(M["split"])}</span></div>'
-                         f'<em><small>NT$</small>{e(M["amount"])}</em><div class="src">{bank}{pay}{e(M["two"])}</div></div></div></div>')
+                         f'<em><small>{cur}</small>{e(M["amount"])}</em><div class="src">{bank}{pay}{e(M["two"])}</div></div></div></div>')
     P = C["couple"]
     rows = "".join(f'<div class="row"><img src="../img/v3/av-{a}.webp" alt="" width="56" height="56" loading="lazy" decoding="async"><div><b>{e(t)}</b>{e(w)}</div><em>{e(m)}</em></div>' for a, t, w, m in P["rows"])
     img = lambda src, alt, w, h, c="": f'<img class="{c}" src="{src}" alt="{e(alt)}" width="{w}" height="{h}" loading="lazy" decoding="async">'
@@ -396,12 +523,12 @@ def page(*, T, site, langs, ios_link, social) -> str:
         "n1": lambda alt: img("../img/v3/budget-night.webp", alt, 960, 605),
         "n2": lambda alt: img("../img/v3/swipe-night.webp", alt, 960, 605),
     }
-    V5 = ROOT / "img/v5"
 
     def media(n, alt):
-        if (V5 / f"{n}.mp4").exists():
-            poster = f"../img/v5/{n}.jpg"
-            return '<div class="fit live">' + vid(img(poster, alt, 1080, 810), f'poster="{poster}" data-day="../img/v5/{n}.mp4"', "4/3") + "</div>"
+        k = f"{n}_{lang}" if (V5 / f"{n}_{lang}.mp4").exists() else n  # 該語言的版本有就用，沒有先用繁中
+        if (V5 / f"{k}.mp4").exists():
+            poster = f"../img/v5/{k}.jpg"
+            return '<div class="fit live">' + vid(img(poster, alt, 1080, 810), f'poster="{poster}" data-day="../img/v5/{k}.mp4"', "4/3") + "</div>"
         return f'<div class="fit">{hold[n](alt)}</div>'
 
     def card(n, t, alt):
@@ -413,15 +540,16 @@ def page(*, T, site, langs, ios_link, social) -> str:
     def board(bid, h, cards):
         dots = "".join("<i></i>" for _ in cards)
         two = " two" if len(cards) == 2 else ""
-        return (f'<section class="board rv{two}" id="{bid}"><div class="bh"><h2>{spans(h)}</h2><div class="nxs">{arrow("l", "上一張")}{arrow("r", "下一張")}</div></div>'
-                f'<div class="row-s" tabindex="0" role="group" aria-label="{e(h)}，左右滑動看更多">{"".join(card(*c) for c in cards)}</div>'
+        return (f'<section class="board rv{two}" id="{bid}"><div class="bh"><h2>{spans(h)}</h2><div class="nxs">{arrow("l", e(U["prev"]))}{arrow("r", e(U["next"]))}</div></div>'
+                f'<div class="row-s" tabindex="0" role="group" aria-label="{e(SEP[0].join(h) if not isinstance(h, str) else h)}{e(U["swipe"])}">{"".join(card(*c) for c in cards)}</div>'
                 f'<div class="dots" aria-hidden="true">{dots}</div></section>')
 
     boards = "".join(board(*b) for b in C["boards"])
     N = C["night"]
     # 夜晚大圖：App 夜晚主頁錄影（img/v5/night.mp4＋.jpg，1080×640）
-    if (V5 / "night.mp4").exists():
-        night = vid(img("../img/v5/night.jpg", N["alt"], 1080, 640), 'poster="../img/v5/night.jpg" data-day="../img/v5/night.mp4"', "1080/640")
+    nk = f"night_{lang}" if (V5 / f"night_{lang}.mp4").exists() else "night"
+    if (V5 / f"{nk}.mp4").exists():
+        night = vid(img(f"../img/v5/{nk}.jpg", N["alt"], 1080, 640), f'poster="../img/v5/{nk}.jpg" data-day="../img/v5/{nk}.mp4"', "1080/640")
     else:
         night = vid(f'<img src="../img/v3/room-night.webp" alt="{e(N["alt"])}" width="1080" height="640" loading="lazy" decoding="async">', 'data-day="../img/v3/room-night.mp4"', "1080/640")
 
@@ -430,16 +558,18 @@ def page(*, T, site, langs, ios_link, social) -> str:
         return (f'<div class="fall {cls}" aria-hidden="true"><div class="stage"><div class="day-l">{inner}</div>'
                 f'<div class="night-l">{inner}</div></div></div>')
 
-    opts = "".join(f'<option value="{code}"{" selected" if code == "zh-Hant" else ""}>{short}</option>' for code, _, _, short in langs)
+    andfab = f'data-a="{e(T["ctaAndroid"])}"' if android else ""
+    hero_cls = " land" if land else ""  # 橫的首屏（兔兔房間）
+    opts = "".join(f'<option value="{code}"{" selected" if code == lang else ""}>{short}</option>' for code, _, _, short in langs)
     alts = "".join(f'<link rel="alternate" hreflang="{hl}" href="{site}/{code}/index.html">' for code, _, hl, _ in langs)
-    body = f"""<a class="skip" href="#main">跳到內容</a>
+    body = f"""<a class="skip" href="#main">{e(U["skip"])}</a>
 <main><div class="dayz"><div class="sky"></div>
 <div class="wrap">
 <header class="top">
 <a class="brand" href="index.html"><img src="../img/v3/avatar.webp" alt="" width="40" height="40"><span>{e(T["name"])}</span></a>
 <div class="tools"><label class="lang"><span class="sr">{e(T["langLabel"])}</span><select id="lang-select">{opts}</select></label></div>
 </header>
-<section class="hero" id="main"><div class="txt"><h1>{spans(C["h1"])}</h1><div class="cta-d">{cta}</div></div>
+<section class="hero{hero_cls}" id="main"><div class="txt"><h1>{spans(C["h1"])}</h1><div class="cta-d">{cta}</div></div>
 <div class="photo t">{auto}</div><div class="cta-m">{cta}</div></section>
 </div></div>
 <div class="wrap">
@@ -448,18 +578,19 @@ def page(*, T, site, langs, ios_link, social) -> str:
 </div>
 {fall("d", f'<p class="fh">{spans(N["h"])}</p>')}
 <div class="nf"><div class="wrap">
-<section class="night"><h2 class="sr">{e("".join(N["h"]))}</h2><div class="photo t rv">{night}</div></section>
+<section class="night"><h2 class="sr">{e(SEP[0].join(N["h"]))}</h2><div class="photo t rv">{night}</div></section>
 {board(*N["board"])}
 </div>
 <div class="desk"><div class="wrap"><section class="bye sheet t rv"><p>{spans(C["bye"])}</p>{cta}</section>
-<footer><nav aria-label="頁尾"><a href="privacy.html">{e(T["nav"][1])}</a><a href="terms.html">{e(T["nav"][2])}</a><a href="{social[1]}" target="_blank" rel="noopener">{e(social[0])}</a></nav><div>{e(T["studio"])} · © 2026</div></footer>
+<footer><nav aria-label="{e(U["foot"])}"><a href="privacy.html">{e(T["nav"][1])}</a><a href="terms.html">{e(T["nav"][2])}</a><a href="{social[1]}" target="_blank" rel="noopener">{e(social[0])}</a></nav><div>{e(T["studio"])} · © 2026</div></footer>
 </div></div></div></main>
-<a class="btn p fab" href="{ios_link}" target="_blank" rel="noopener" data-a="{e(T["ctaAndroid"])}">{e(T["ctaTest"])}</a>"""
+<a class="btn p fab" href="{ios_link}" target="_blank" rel="noopener" {andfab}>{e(T["ctaTest"])}</a>"""
+    og = "img/v3/og-zh-Hant.jpg" if lang == "zh-Hant" else f"img/home/{lang}-room-day.jpg"
     # 只載這一頁用到的字：字型從幾 MB 變成幾十 KB
     text = "".join(sorted(set(re.sub(r"<(script|style).*?</\1>|<[^>]+>", "", body, flags=re.S)) - {"\n"}))
     fonts = "https://fonts.googleapis.com/css2?family=Huninn&family=LXGW+WenKai+TC:wght@700&display=swap&text=" + urllib.parse.quote(text)
     return f"""<!doctype html>
-<html lang="zh-Hant">
+<html lang="{dict((c, hl) for c, _, hl, _ in langs)[lang]}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -468,16 +599,15 @@ def page(*, T, site, langs, ios_link, social) -> str:
 <meta property="og:type" content="website">
 <meta property="og:title" content="{e(T["title"])}">
 <meta property="og:description" content="{e(C["description"])}">
-<meta property="og:image" content="{site}/img/v3/og-zh-Hant.jpg">
+<meta property="og:image" content="{site}/{og}">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta property="og:url" content="{site}/zh-Hant/index.html">
+<meta property="og:url" content="{site}/{lang}/index.html">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#EDE3D4">
 <link rel="icon" href="../img/avatar.png">
 <link rel="apple-touch-icon" href="../img/avatar.png">
 {alts}
-<link rel="preload" as="image" href="../img/v3/auto-4x5.webp" media="(max-width:999px)" fetchpriority="high">
-<link rel="preload" as="image" href="../img/v3/auto-4x5-lg.webp" media="(min-width:1000px)" fetchpriority="high">
+{hero_pre}
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="{e(fonts)}" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="{e(fonts)}"></noscript>
 {EARLY}
