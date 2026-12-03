@@ -10,6 +10,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 IMG = ROOT / "img/v3"
+# Android 正式上架：Android 鈕和 Android 手機上的浮動鈕都連 Google Play
+PLAY = "https://play.google.com/store/apps/details?id=com.yuzuki.howausa"
 
 HANT = {
     "h1": ["刷完卡，", "帳就填好了"],
@@ -193,7 +195,7 @@ section{margin-top:48px}
 .cta{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .cta.one,.cta.single{grid-template-columns:1fr}
 html:lang(en) h1{font-size:calc(var(--f1) * .82)}
-@media (max-width:699px){html:lang(en) .cta,html:lang(ja) .cta{grid-template-columns:1fr}}
+@media (max-width:699px){.cta{grid-template-columns:1fr}}  /* 手機寬兩顆上下排（加了 Google Play 後中文也放不下） */
 .btn{display:flex;align-items:center;justify-content:center;min-height:56px;padding:8px;border-radius:999px;text-decoration:none;white-space:nowrap;font:700 var(--f3)/1.2 var(--hand);transition:transform .2s var(--ease),box-shadow .2s var(--ease)}
 .btn.p{background:var(--cta);color:var(--cta-ink);box-shadow:0 10px 20px -10px var(--cta)}
 .btn.s{background:var(--paper);color:var(--ink);border:1px solid var(--line)}
@@ -409,7 +411,7 @@ if('IntersectionObserver' in window){
   var ho=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){ho.unobserve(x.target);if(!rm.matches&&x.target.scrollLeft<4&&x.target.scrollWidth>x.target.clientWidth+4&&matchMedia('(max-width:999px)').matches)x.target.classList.add('hint')}})},{threshold:.8});
   [].forEach.call(document.querySelectorAll('.row-s'),function(x){ho.observe(x)});
   var fab=document.querySelector('.fab'),end=false,hero=document.querySelector('.hero');
-  if(/Android/i.test(navigator.userAgent)&&fab.dataset.a){fab.href='android.html';fab.textContent=fab.dataset.a;fab.removeAttribute('target')}
+  if(/Android/i.test(navigator.userAgent)&&fab.dataset.a){fab.href='https://play.google.com/store/apps/details?id=com.yuzuki.howausa';fab.textContent=fab.dataset.a}
   var fo=new IntersectionObserver(function(es){es.forEach(function(x){if(x.target===hero)top=x.isIntersecting;else end=x.isIntersecting});fab.classList.toggle('on',!top&&!end);bar()});
   fo.observe(hero);fo.observe(document.querySelector('.desk'));
   var hv=document.querySelector('.hero video');if(hv){var hi=document.querySelector('.hero img'),first=function(){if(!quiet()&&!hv.getAttribute('src'))load(hv,want(hv));sync(hv)};if(hi.complete)first();else hi.addEventListener('load',first,{once:true})}
@@ -478,7 +480,7 @@ def page(*, T, site, langs, ios_link, social, lang="zh-Hant", android=True) -> s
     SEP[0] = " " if lang == "en" else ""
     U = C["ui"]
     cur = CUR[lang] if lang == "zh-Hant" else ""  # 影片裡金額是 NT$，其他語言頁面不寫幣別，免得和影片打架
-    andr = f'<a class="btn s" href="android.html">{e(T["ctaAndroid"])}</a>' if android else ""
+    andr = f'<a class="btn s" href="{PLAY}" target="_blank" rel="noopener">{e(T["ctaPlay"])}</a>' if android else ""
     cta = (f'<div class="cta{"" if android else " single"}"><a class="btn p" href="{ios_link}" target="_blank" rel="noopener">{e(T["ctaTest"])}</a>'
            f'{andr}</div>')
     has = lambda n: (IMG / n).exists()
@@ -558,7 +560,7 @@ def page(*, T, site, langs, ios_link, social, lang="zh-Hant", android=True) -> s
         return (f'<div class="fall {cls}" aria-hidden="true"><div class="stage"><div class="day-l">{inner}</div>'
                 f'<div class="night-l">{inner}</div></div></div>')
 
-    andfab = f'data-a="{e(T["ctaAndroid"])}"' if android else ""
+    andfab = f'data-a="{e(T["ctaPlay"])}"' if android else ""
     hero_cls = " land" if land else ""  # 橫的首屏（兔兔房間）
     opts = "".join(f'<option value="{code}"{" selected" if code == lang else ""}>{short}</option>' for code, _, _, short in langs)
     alts = "".join(f'<link rel="alternate" hreflang="{hl}" href="{site}/{code}/index.html">' for code, _, hl, _ in langs)

@@ -88,6 +88,7 @@
     "threads": "脆",
     "studio": "Yuzuki Studio｜獨立開發",
     "ctaAndroid": "Android 測試版",
+    "ctaPlay": "從 Google Play 下載",
     "android": {
       "title": "Android 測試版｜棉棉兔記帳",
       "desc": "三個步驟，就能在 Android 手機裝棉棉兔記帳的測試版。",
@@ -199,6 +200,7 @@
     "threads": "Threads",
     "studio": "Yuzuki Studio｜個人開発",
     "ctaAndroid": "Android テスト版",
+    "ctaPlay": "Google Play でダウンロード",
     "android": {
       "title": "Android テスト版｜わたうさ家計簿",
       "desc": "3 ステップで、Android スマホにわたうさ家計簿のテスト版を入れられます。",
@@ -353,6 +355,7 @@
     "threads": "Threads",
     "studio": "Yuzuki Studio · indie developer",
     "ctaAndroid": "Android beta",
+    "ctaPlay": "Get it on Google Play",
     "android": {
       "title": "Android beta | Howausa",
       "desc": "Install the Howausa beta on your Android phone in three steps.",
@@ -507,6 +510,7 @@
     "threads": "Threads",
     "studio": "Yuzuki Studio｜独立开发",
     "ctaAndroid": "Android 测试版",
+    "ctaPlay": "从 Google Play 下载",
     "android": {
       "title": "Android 测试版｜棉棉兔记账",
       "desc": "三个步骤，就能在 Android 手机安装棉棉兔记账的测试版。",
