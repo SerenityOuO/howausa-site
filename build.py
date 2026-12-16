@@ -24,8 +24,6 @@ SITE = "https://serenityouo.github.io/howausa-site"
 APP_STORE = "https://apps.apple.com/app/id6831418074"
 THREADS = "https://www.threads.com/@yuzuki.tw"
 # Android 封閉測試（2026-11-15）：先加入 Google 群組 → 成為測試人員 → Play 下載
-GROUP = "https://groups.google.com/g/howausa-testers"
-PLAY_TEST = "https://play.google.com/apps/testing/com.yuzuki.howausa"
 PLAY_STORE = "https://play.google.com/store/apps/details?id=com.yuzuki.howausa"
 
 LANGS = [  # (資料夾, md 段落標題, html lang, 切換列顯示)
@@ -471,36 +469,15 @@ def landing(lang) -> str:
 
 
 def android(lang) -> str:
-    A = TEXT[lang]["android"]
+    """舊的「Android 加入測試」頁：封閉測試 2026-12-16 停用，舊網址直接轉到 Google Play。"""
+    T = TEXT[lang]
     e = html.escape
-    links = [GROUP, PLAY_TEST, PLAY_STORE]
-    # 第 4 欄（選填）：要等 Google 處理的步驟，說明下面加一行淡色小字「等 5～15 分鐘」（11-16 選 B）（使用者 2026-11-16）
-    clock = ('<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/>'
-             '<path d="M8 4.6V8l2.3 1.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>')
-    wait = lambda st: f'<p class="wait">{clock}<span>{e(st[3])}</span></p>' if len(st) > 3 else ""
-    # 第 1、2 步按鈕下方「看教學」，點開才顯示標註好的截圖（個資已換成兔子）（使用者 2026-11-16）
-    # 教學截圖是中文畫面，日文、英文頁不放
-    pics = {} if lang in ("ja", "en") else {0: ["guide-1a", "guide-1b"], 1: ["guide-2"]}
-    guide = lambda i, t: (f'<details class="guide"><summary>{e(A["guide"])}</summary><div class="pics">'
-                          + "".join(f'<img src="../img/{n}.jpg" alt="{e(t)}" loading="lazy" width="600" height="1304">' for n in pics[i])
-                          + '</div></details>') if i in pics else ""
-    steps = "".join(
-        f'<li class="step"><span class="num" aria-hidden="true">{i + 1}</span><div><h3>{e(t)}</h3><p>{e(p)}</p>{wait(st)}'
-        f'<a class="btn" href="{url}" target="_blank" rel="noopener">{e(st[2])}</a>{guide(i, t)}</div></li>'
-        for i, (st, url) in enumerate(zip(A["steps"], links))
-        for t, p in [st[:2]]
-    )
-    tips = "".join(f"<li>{e(t)}</li>" for t in A["tips"])
-    # 從脆／IG／LINE 等 App 內建瀏覽器打開時（沒登入 Google，進不了群組）：最上面提示改用 Chrome 打開
-    chrome = f"intent://serenityouo.github.io/howausa-site/{lang}/android.html#Intent;scheme=https;package=com.android.chrome;end"
-    inapp = (f'<section class="card peach" id="inapp" hidden><h2>{e(A["inappTitle"])}</h2><p class="sub">{e(A["inappBody"])}</p>'
-             f'<a class="btn" href="{chrome}">{e(A["inappBtn"])}</a><p class="note">{e(A["inappHint"])}</p></section>'
-             '<script>(function(){var u=navigator.userAgent||"";if(/Android/i.test(u)&&/Barcelona|Instagram|FBAN|FBAV|FB_IAB|Line\\/|; wv\\)/i.test(u)){document.getElementById("inapp").hidden=false}})()</script>')
-    # Android 上第 3 步改開完整的 Play 商店 App（market://）；網頁連結會跳出常常空白的 Play 小視窗
-    market = ('<script>(function(){if(/Android/i.test(navigator.userAgent||"")){var a=document.querySelector(".steps li:last-child a");'
-              'if(a){a.href="market://details?id=com.yuzuki.howausa";a.removeAttribute("target")}}})()</script>')
-    return inapp + f"""<section class="card honey"><h2>{e(A["h"])}</h2><p class="sub">{e(A["sub"])}</p><ol class="steps">{steps}</ol></section>
-<section class="card"><h2>{e(A["tipsTitle"])}</h2><ul class="tips">{tips}</ul></section>{market}"""
+    return f"""<!doctype html>
+<html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url={PLAY_STORE}">
+<title>{e(T["name"])}</title></head>
+<body style="font-family:system-ui;background:#fcf4e6;color:#5a3826;text-align:center;padding:25vh 24px 0"><a href="{PLAY_STORE}" style="color:inherit;font-size:20px">{e(T["ctaPlay"])}</a></body></html>
+"""
 
 
 def main():
@@ -515,10 +492,8 @@ def main():
         out.write_text(text, encoding="utf-8")
         print("寫入", out.relative_to(ROOT))
     for code, label, hl, _ in LANGS:
-        A = TEXT[code]["android"]
         out = ROOT / code / "android.html"
-        text = shell(code, hl, "android", A["title"], A["desc"], android(code))
-        out.write_text(home_zh.android_look(text) if code == "zh-Hant" else text, encoding="utf-8")
+        out.write_text(android(code), encoding="utf-8")
         print("寫入", out.relative_to(ROOT))
     for key, filename in PAGES.items():
         parts = sections((SRC / filename).read_text(encoding="utf-8"))
